@@ -1,0 +1,22 @@
+services:
+  gpu-train:
+    build: .
+    runtime: nvidia
+    volumes:
+      - ./PetImages:/app/PetImages
+      - ./test:/app/test
+      - ./models:/app/models
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: 1
+              capabilities: [gpu]
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
